@@ -3,9 +3,6 @@
 @section('content')
 <div class="w-full p-4 sm:p-6">
     <h3 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">Produk</h3>
-
-    <!-- Search & Action Section -->
-<!-- Search & Action Section -->
     <div class="bg-white shadow-md rounded-lg border border-gray-200 p-4 mb-4">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <!-- Search + Reset -->

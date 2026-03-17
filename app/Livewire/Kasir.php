@@ -49,7 +49,7 @@ class Kasir extends Component
     public function handleBarcodeScanned($barcode)
     {
         $this->AddByBarcode($barcode);
-        
+
     }
 
     private function AddByBarcode($barcode)
@@ -143,7 +143,7 @@ class Kasir extends Component
             Cart::truncate();
 
             $this->CloseModal();
-            
+
             session()->flash('success', 'Transaksi berhasil!');
         } catch (\Exception $e) {
             session()->flash('error', 'Transaksi gagal: ' . $e->getMessage());
@@ -214,7 +214,7 @@ class Kasir extends Component
             $snapToken = \Midtrans\Snap::getSnapToken($params);
 
             $this->dispatch('openMidtrans', snapToken: $snapToken);
-            
+
 
             $this->CloseModal();
         } catch (\Exception $e) {
@@ -225,7 +225,7 @@ class Kasir extends Component
     public function clearCartAfterPayment()
     {
         \App\Models\Cart::truncate();
-        
+
         $this->CloseModal();
         session()->flash('success', 'Pembayaran Berhasil dan Pesanan Diproses!');
     }
@@ -236,7 +236,7 @@ class Kasir extends Component
 
         if (!$produks || $produks->stok <= 0) {
             session()->flash('error', 'Stok Habis!');
-            
+
             return;
         }
 
@@ -245,7 +245,7 @@ class Kasir extends Component
         if ($cart) {
             if ($cart->qty >= $produks->stok) {
                 session()->flash('error', 'Stok tidak mencukupi! Stok tersedia: ' . $produks->stok);
-                
+
                 return;
             }
 
@@ -266,7 +266,7 @@ class Kasir extends Component
             ]);
             session()->flash('success', 'Produk berhasil ditambahkan ke keranjang!');
         }
-        
+
     }
 
     public function updateQty($cartId, $action)
@@ -297,7 +297,7 @@ class Kasir extends Component
         }
         $cart->subtotal = $cart->harga * $cart->qty;
         $cart->save();
-        
+
     }
 
     public function removeFromCart($cartId)
@@ -322,7 +322,7 @@ class Kasir extends Component
             ->when($this->barcode, function ($query) {
                 $query->where('barcode', 'like', '%' . $this->barcode . '%');
             })
-            ->paginate(10);
+            ->paginate(5);
 
         $kategori = Kategori::all();
         $cart = Cart::with('produk')->get();

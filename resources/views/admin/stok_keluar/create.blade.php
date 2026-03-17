@@ -10,7 +10,7 @@
                         <label for="produk" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nama
                             Produk</label>
                         <select id="produk" name="produk_id"
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                            class="bg-gray-50 select2 border border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                             <option selected="" disabled>Select Produk</option>
                             @foreach ($produk as $data)
                                 <option value="{{ $data->id }}" {{old('produk_id') == $data->id ? 'selected' : ''}}>{{ $data->nama_produk }}</option>
@@ -90,7 +90,20 @@
                     class="inline-flex items-center px-5 py-2.5 mt-4 sm:mt-6 text-sm font-medium text-center text-white bg-emerald-700 rounded-sm focus:ring-4 focus:ring-emerald-200 dark:focus:ring-emerald-900 hover:bg-emerald-800">
                     Tambah Stok Keluar
                 </button>
+                  <a href="{{ route('admin.stokk.index') }}"
+                    class="text-white cursor-pointer bg-warning box-border border border-transparent hover:bg-warning-strong focus:ring-4 focus:ring-warning-medium shadow-xs font-medium leading-5 rounded-sm text-sm px-4 py-2.5 focus:outline-none">Back</a>
             </form>
         </div>
     </section>
 @endsection
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        $('#produk').select2({
+            placeholder: 'Select Produk',
+            allowClear: true,
+            width: '100%'
+        });
+    });
+</script>
+@endpush

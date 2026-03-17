@@ -16,7 +16,7 @@ class ProdukController extends Controller
         $search = $request->input('search');
 
 
-        $produk = Produk::when($search, function ($builder, $keyword) {
+        $produk = Produk::orderBy('created_at', 'desc')->when($search, function ($builder, $keyword) {
             $builder->where('nama_produk','LIKE','%'.$keyword.'%');
         })->paginate(5);
         return view('admin.produk.index', compact('produk','search'));

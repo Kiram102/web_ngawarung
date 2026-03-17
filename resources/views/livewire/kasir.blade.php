@@ -125,7 +125,7 @@
                     @endforelse
                 </div>
                 <div class="mt-6">
-                    {{ $produk->links() }}
+                    {{ $produk->links('vendor.pagination.simple-tailwind') }}
                 </div>
             </div>
         </div>
